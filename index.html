@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>.</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+        color: #fff;
+        font-family: "Courier New", monospace;
+        overflow-x: hidden;
+    }
+
+    #screen {
+        padding: 12px;
+        font-size: 13px;
+        line-height: 1.35;
+        letter-spacing: 0;
+        word-break: break-all;
+        user-select: text;
+        cursor: text;
+    }
+
+    .noise {
+        color: #fff;
+    }
+
+    .hidden {
+        color: #000;
+    }
+
+    ::selection {
+        color: #000;
+        background: #fff;
+    }
+
+    #musicButton {
+        position: fixed;
+        right: 15px;
+        bottom: 15px;
+        background: #000;
+        color: #fff;
+        border: 1px solid #555;
+        padding: 8px 12px;
+        font-family: inherit;
+        font-size: 11px;
+        cursor: pointer;
+        z-index: 10;
+    }
+</style>
+</head>
+
+<body>
+
+<div id="screen"></div>
+
+<audio id="music" loop>
+    <source src="Drum Machine.wav" type="audio/wav">
+</audio>
+
+<button id="musicButton">PLAY</button>
+
+<script>
+const screen = document.getElementById("screen");
+
+const noise = `
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+abcdefghijklmnopqrstuvwxyz
+0123456789
+Conform.
+!@#$%^&*()_+-=[]{};:,.?
+THE WORLD IS FULL OF VACUITY
+DO YOU SEE SOMETHING?
+`;
+
+const hiddenMessage = `
+Preciso escapar.
+`;
+
+let content = "";
+
+for (let i = 0; i < 100; i++) {
+    content += `<span class="noise">${noise}</span> `;
+    
+    if (i % 5 === 0) {
+        content += `<span class="hidden">${hiddenMessage}</span>`;
+    }
+}
+
+screen.innerHTML = content;
+
+const music = document.getElementById("music");
+const button = document.getElementById("musicButton");
+
+button.addEventListener("click", async () => {
+    if (music.paused) {
+        try {
+            await music.play();
+            button.textContent = "PAUSE";
+        } catch (error) {
+            button.textContent = "ERROR";
+        }
+    } else {
+        music.pause();
+        button.textContent = "PLAY";
+    }
+});
+</script>
+
+</body>
+</html>
